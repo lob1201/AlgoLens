@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive visualizer for learning algorithms step by step.">
+  <title>AlgoLens</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">ALGORITHM PLAYGROUND</p>
+      <h1>AlgoLens</h1>
+      <p class="subtitle">See how algorithms work, one step at a time.</p>
+    </div>
+    <a class="github" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <div class="field">
+        <label for="algorithm">Algorithm</label>
+        <select id="algorithm">
+          <option value="binary">Binary search</option>
+          <option value="bfs">Breadth-first search (BFS)</option>
+          <option value="prefix">Prefix sums</option>
+        </select>
+      </div>
+      <div class="field" id="array-field">
+        <label for="values">Values</label>
+        <input id="values" value="2, 5, 8, 12, 16, 23, 38, 56">
+      </div>
+      <div class="field" id="target-field">
+        <label for="target">Target</label>
+        <input id="target" type="number" value="23">
+      </div>
+      <div class="field hidden" id="graph-field">
+        <label for="start-node">Start node</label>
+        <input id="start-node" value="A" maxlength="1">
+      </div>
+      <div class="actions">
+        <button id="run">Run</button>
+        <button id="previous" class="secondary" disabled>Previous</button>
+        <button id="next" class="secondary" disabled>Next</button>
+        <button id="reset" class="secondary">Reset</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">VISUALIZATION</p>
+          <h2 id="visual-title">Binary search</h2>
+        </div>
+        <span id="step-count" class="step-count">No steps yet</span>
+      </div>
+      <div id="visual" class="visual empty">Choose an algorithm and press Run.</div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="panel explanation">
+      <p class="eyebrow">CURRENT STEP</p>
+      <h2 id="step-title">Ready</h2>
+      <p id="step-description">The explanation for each operation will appear here.</p>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2 id="complexity-title">Binary search</h2>
+      <p id="complexity-description">Binary search works on a sorted array. It checks the middle element and removes half of the remaining search range after each comparison.</p>
+      <div class="complexities">
+        <div><span>Time complexity</span><strong id="time-complexity">O(log n)</strong></div>
+        <div><span>Space complexity</span><strong id="space-complexity">O(1)</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>AlgoLens · Open-source algorithm visualizer</footer>
+  <script src="src/app.js"></script>
+</body>
+</html>
